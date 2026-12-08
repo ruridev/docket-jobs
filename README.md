@@ -4,6 +4,8 @@
 
 <p align="center">Start programs with your PC, managed from a browser.</p>
 
+<p align="center"><a href="https://github.com/ruridev/docket-jobs/releases/latest"><img src="https://img.shields.io/github/v/release/ruridev/docket-jobs" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/ruridev/docket-jobs" alt="License: MIT"></a></p>
+
 docket-jobs manages the programs that should start with your PC, in one place. Instead of registering each program with the OS in its own way, you register docket-jobs once, and add, remove and switch jobs on and off from a browser.
 
 - **Jobs**: run any command at login, with an optional delay, a restart policy and a hidden console window.
