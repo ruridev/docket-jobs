@@ -85,14 +85,14 @@ test('importing something unknown or twice is refused', async () => {
 
 test('a logon task becomes a job with its command, folder and delay', () => {
   const item = taskToItem({
-    path: '\\', name: 'Local_AI_llama_cpp', delay: 'PT1M30S',
+    path: '\\', name: 'Example_Task', delay: 'PT1M30S',
     actions: [{ exe: 'C:\\Program Files\\PowerShell\\pwsh.exe', args: '-File "C:\\AI\\start.ps1"', cwd: 'C:\\AI' }],
   });
-  assert.equal(item.key, 'task:\\Local_AI_llama_cpp');
+  assert.equal(item.key, 'task:\\Example_Task');
   assert.equal(item.command, '"C:\\Program Files\\PowerShell\\pwsh.exe" -File "C:\\AI\\start.ps1"');
   assert.equal(item.cwd, 'C:\\AI');
   assert.equal(item.delay, 90);
-  assert.deepEqual(item.data, { path: '\\', name: 'Local_AI_llama_cpp', admin: false });
+  assert.deepEqual(item.data, { path: '\\', name: 'Example_Task', admin: false });
 });
 
 test('tasks docket-jobs cannot run, or docket-jobs itself, are left out', () => {

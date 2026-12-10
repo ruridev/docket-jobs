@@ -51,10 +51,10 @@ test('signed out, the API answers 401; the account cannot be created twice', asy
   assert.equal(again.status, 409);
 });
 
-test('lets only the docket portal frame the UI', async () => {
+test('lets no other page frame the UI by default', async () => {
   const res = await fetch(`${base}/`);
   const fa = /frame-ancestors([^;]*)/.exec(res.headers.get('content-security-policy'))[1].trim();
-  assert.equal(fa, "'self' http://localhost:4600 http://127.0.0.1:4600");
+  assert.equal(fa, "'self'");
   assert.equal(res.headers.get('x-frame-options'), null);
 });
 

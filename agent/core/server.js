@@ -51,8 +51,8 @@ function readBody(req, limit = 64 * 1024) {
 export function createServer({ store, runner, logs, platform, autostartSupported, port, webDir, auth, importer = null, ports = realPorts }) {
   const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
-  // The docket portal embeds this UI; nothing else may frame it.
-  const frameAncestors = process.env.DOCKET_FRAME_ANCESTORS || "'self' http://localhost:4600 http://127.0.0.1:4600";
+  // Only this page may frame the UI unless the owner opts in to other pages.
+  const frameAncestors = process.env.DOCKET_FRAME_ANCESTORS || "'self'";
 
   const jobView = (job) => ({ ...job, ...runner.status(job.id) });
   // Display language and theme are kept in the browser; the only server-side setting is
