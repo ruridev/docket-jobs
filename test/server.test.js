@@ -51,7 +51,7 @@ test('signed out, the API answers 401; the account cannot be created twice', asy
   assert.equal(again.status, 409);
 });
 
-test('lets no other page frame the UI by default', async () => {
+test('lets no other page frame the UI', async () => {
   const res = await fetch(`${base}/`);
   const fa = /frame-ancestors([^;]*)/.exec(res.headers.get('content-security-policy'))[1].trim();
   assert.equal(fa, "'self'");
@@ -116,20 +116,6 @@ test('server settings hold only autostart; language and theme live in the browse
 test('serves the theme script and pixel font', async () => {
   assert.equal((await fetch(`${base}/theme.js`)).status, 200);
   assert.equal((await fetch(`${base}/fonts/pixel.ttf`)).headers.get('content-type'), 'font/ttf');
-});
-
-test('the frame-ancestors list can be changed with DOCKET_FRAME_ANCESTORS', async () => {
-  process.env.DOCKET_FRAME_ANCESTORS = 'http://localhost:9999';
-  const p = port + 1000;
-  const srv = createServer({ store, runner, logs, platform, autostartSupported: false, port: p, webDir: WEB_DIR, auth: signIn });
-  delete process.env.DOCKET_FRAME_ANCESTORS;
-  await new Promise((r) => srv.listen(p, '127.0.0.1', r));
-  try {
-    const res = await fetch(`http://127.0.0.1:${p}/`);
-    assert.match(res.headers.get('content-security-policy'), /frame-ancestors http:\/\/localhost:9999$/);
-  } finally {
-    srv.close();
-  }
 });
 
 test('the data folder and its files are owner-only', { skip: process.platform === 'win32' && 'POSIX modes only' }, async () => {

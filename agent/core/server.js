@@ -51,8 +51,6 @@ function readBody(req, limit = 64 * 1024) {
 export function createServer({ store, runner, logs, platform, autostartSupported, port, webDir, auth, importer = null, ports = realPorts }) {
   const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
-  // Only this page may frame the UI unless the owner opts in to other pages.
-  const frameAncestors = process.env.DOCKET_FRAME_ANCESTORS || "'self'";
 
   const jobView = (job) => ({ ...job, ...runner.status(job.id) });
   // Display language and theme are kept in the browser; the only server-side setting is
@@ -177,7 +175,7 @@ export function createServer({ store, runner, logs, platform, autostartSupported
         'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
         'Cache-Control': 'no-cache',
         'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': `default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-ancestors ${frameAncestors}`,
+        'Content-Security-Policy': `default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-ancestors 'self'`,
       });
       res.end(data);
     });

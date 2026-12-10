@@ -32,7 +32,6 @@ How to install and run docket-jobs. For an overview, see the [README](../README.
 | --- | --- | --- |
 | `DOCKET_JOBS_PORT` | `8765` | Port to listen on (or `npm start -- --port=8766`) |
 | `DOCKET_JOBS_DATA_DIR` | see [Data](usage.md#data) | Where jobs, state and logs are stored |
-| `DOCKET_FRAME_ANCESTORS` | `'self'` | Opt-in: extra pages allowed to embed the UI in a frame (CSP `frame-ancestors`), for example `"'self' http://localhost:3000"` to embed it in a page you run yourself. By default no other page can |
 
 To update, stop the agent, run `git pull` and start it again, or log in again if autostart is on. Your jobs are in the data folder (see [Data](usage.md#data)), not in this folder. If you move this folder or reinstall Node, run `autostart:off` and `autostart:on` again. With autostart on, starting the agent from another copy of this folder points the login entry at that copy.
 
